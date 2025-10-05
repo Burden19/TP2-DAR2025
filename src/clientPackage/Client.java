@@ -6,7 +6,7 @@ import java.util.Scanner;
 public class Client {
     public static void main(String[] args) {
         final String HOST = "127.0.0.1";
-        final int PORT = 1234;
+        final int PORT = 1111;
 
         try {
             //Première étape

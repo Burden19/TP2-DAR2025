@@ -5,7 +5,7 @@ public class Server {
     public static void main(String[] args) {
         try {
             //Première étape
-            ServerSocket serverSocket = new ServerSocket(1234);
+            ServerSocket serverSocket = new ServerSocket(1111);
             System.out.println("Je suis un serveur en attente la connexion d'un client ");
 
             //Deuxième étape
