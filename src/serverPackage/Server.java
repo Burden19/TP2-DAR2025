@@ -12,11 +12,43 @@ public class Server {
             Socket clientSocket = serverSocket.accept();
             System.out.println("Un client est connecté");
             //
-            InputStream is = clientSocket.getInputStream();
-            OutputStream os = clientSocket.getOutputStream();
-            int x=is.read();
-            int nb = x*7;
-            os.write(nb);
+
+            BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+            PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true);
+            //
+            String operation = in.readLine();
+            System.out.println("Opération reçue : " + operation);
+            //
+            String[] parts = operation.split(" ");
+            double op1 = Double.parseDouble(parts[0]);
+            String operator = parts[1];
+            double op2 = Double.parseDouble(parts[2]);
+            double result = 0;
+            //
+            switch (operator) {
+                case "+":
+                    result = op1 + op2;
+                    break;
+                case "-":
+                    result = op1 - op2;
+                    break;
+                case "*":
+                    result = op1 * op2;
+                    break;
+                case "/":
+                    result = (op2 != 0) ? op1 / op2 : Double.NaN;
+                    break;
+                default:
+                    out.println("Erreur : opérateur inconnu");
+                    clientSocket.close();
+                    return;
+            }
+            //
+            out.println("Résultat : " + result);
+
+            clientSocket.close();
+            System.out.println("Connexion terminée.");
+
 
 
 
